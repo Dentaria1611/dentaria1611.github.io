@@ -446,6 +446,31 @@ footer{background:var(--noche);color:#C9E7F8;padding:64px 0 36px;border-top:1px 
 .ind-chips button{border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:6px 12px;font:700 13px 'Plus Jakarta Sans',sans-serif;color:var(--suave);cursor:pointer;min-height:36px}
 .ind-chips button[aria-pressed=true]{border-color:var(--wa);color:#0d6b33;background:#e7f8ee}
 .ind-burbuja{margin-top:12px;background:#DCF8C6;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#16302d;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08);min-height:120px}
+/* demo del buscador de pacientes: igual que en la app, ignora tildes, mayúsculas y orden; también cédula o teléfono (pacientes ficticios, no guarda nada) */
+.bus-caja{position:relative;margin:16px 20px 0}
+.bus-caja svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#7A92A3;pointer-events:none}
+.bus-caja input{width:100%;min-height:50px;border:1.5px solid var(--linea);border-radius:14px;padding:0 44px 0 42px;font:600 16px 'Plus Jakarta Sans',sans-serif;color:var(--tinta);background:var(--agua);transition:border-color .2s,box-shadow .2s,background .2s}
+.bus-caja input:focus{outline:none;border-color:var(--celeste);background:#fff;box-shadow:0 0 0 4px rgba(56,189,248,.22)}
+.bus-caja input::placeholder{color:#7A92A3;font-weight:500}
+.bus-borra{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#7A92A3;font-size:20px;line-height:1;cursor:pointer}
+.bus-borra:hover{background:var(--linea);color:var(--tinta)}
+.bus-prueba{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 20px 0}
+.bus-prueba .rec-et{margin-right:2px}
+.bus-cuenta{display:flex;justify-content:space-between;align-items:center;margin:14px 20px 0;font-size:12.5px;font-weight:700;color:var(--suave)}
+.bus-cuenta b{color:var(--hondo);font-variant-numeric:tabular-nums}
+.bus-lista{list-style:none;margin:6px 0 0;padding:0 12px;min-height:140px}
+.bus-lista li{display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:12px;animation:busEntra .35s cubic-bezier(.2,.8,.2,1) both}
+.bus-lista li+li{border-top:1px solid var(--linea)}
+@media (hover:hover){.bus-lista li:hover{background:var(--agua)}}
+.bus-lista .av{width:36px;height:36px;font-size:13px}
+.bus-lista .q{display:flex;flex-direction:column;min-width:0;font-size:15px;font-weight:700;line-height:1.3}
+.bus-lista .q b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bus-lista .q span{font-size:12.5px;color:var(--suave);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bus-lista mark{background:#BAE6FD;color:var(--noche);border-radius:4px;padding:0 1px}
+.bus-vacio{padding:26px 8px;text-align:center;color:var(--suave);font-size:14px}
+.bus-pie{display:block;padding:8px 20px 16px}
+@keyframes busEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bus-lista li{animation:none}}
 .revela{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 .revela.visto{opacity:1;transform:none}
 @media (max-width:900px){.bento{grid-template-columns:1fr}.nv-grande{grid-row:auto}.nv-link{grid-column:auto}}
@@ -838,6 +863,32 @@ footer{background:var(--noche);color:#C9E7F8;padding:64px 0 36px;border-top:1px 
         </div>
       </div>
     </div>
+
+    <div class="fila inv">
+      <div class="texto">
+        <h3>Encuentra a cualquier paciente en segundos</h3>
+        <p>Escribe como te salga: sin tildes, en minúsculas o con el apellido primero. Dentaria lo encuentra igual.</p>
+        <ul class="lista">
+          <li>«monica» encuentra a «Mónica»</li>
+          <li>«torres maria» encuentra a «María Torres»</li>
+          <li>También por cédula o por teléfono</li>
+        </ul>
+      </div>
+      <div class="lienzo">
+        <div class="tarj" id="busDemo">
+          <div class="tarj-cab">Pacientes <span class="pruebalo">Pruébalo</span></div>
+          <div class="bus-caja">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <input id="busTxt" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar por nombre, cédula o teléfono…" aria-label="Buscar paciente de ejemplo">
+            <button type="button" class="bus-borra" id="busBorra" aria-label="Borrar búsqueda" hidden>×</button>
+          </div>
+          <div class="bus-prueba rec-chips" id="busChips"><span class="rec-et">Prueba</span></div>
+          <div class="bus-cuenta"><span id="busRot">Todos los pacientes</span><b id="busNum"></b></div>
+          <ul class="bus-lista" id="busLista" aria-live="polite"></ul>
+          <span class="firma-nota bus-pie">Pacientes ficticios. Demostración: no guarda nada.</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1214,6 +1265,40 @@ document.querySelectorAll('.arcada').forEach(a=>a.addEventListener('click',ev=>{
         else{const pe=al.some(a=>a[1]==='peligro');
           av.innerHTML=`<div class="rec-av ${pe?'peligro':'revisar'}"><b class="t">⚠ ${pe?'Posible alergia o contraindicación':'Revisa antes de recetar'}</b><ul>${al.map(a=>`<li><b>${a[0]}</b>: ${a[2]}${a[1]==='peligro'?'':' <small>(precaución)</small>'}</li>`).join('')}</ul></div>`;}}
     };p();}
+})();
+/* buscador de pacientes: misma regla que la app (sin tildes, sin mayúsculas, palabras en cualquier orden; 3+ números = cédula o teléfono). Pacientes ficticios, no se conecta a nada */
+(function(){
+  const box=document.getElementById('busDemo');if(!box)return;
+  const inp=document.getElementById('busTxt'),lista=document.getElementById('busLista'),num=document.getElementById('busNum'),rot=document.getElementById('busRot'),borra=document.getElementById('busBorra'),chips=document.getElementById('busChips');
+  const P=[['Mónica Álvarez Peña','1714523690','0987412563'],['María José Torres Ríos','0926817345','0998123456'],['José Andrés Núñez Vega','1103928475','0961237845'],['Sofía León Cárdenas','1725849302','0979988123'],['Andrea Ruiz Mora','0102938475','0991234567'],['Luis Ángel Vera Ortiz','1309876543','0984561230'],['Mónica Torres Salazar','1716655443','0957771122'],['Carlos Mena Ibarra','1801122334','0932145698']];
+  const st=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+  const ch=c=>c.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')||c;
+  const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  // resalta las partes que coinciden, aunque el nombre tenga tildes
+  function marca(txt,palabras){const n=[...txt].map(ch).join(''),on=new Array(txt.length).fill(false);
+    palabras.forEach(w=>{if(!w)return;let i=n.indexOf(w);while(i>-1){for(let k=i;k<i+w.length;k++)on[k]=true;i=n.indexOf(w,i+w.length);}});
+    let o='',a=false;[...txt].forEach((c,i)=>{if(on[i]&&!a){o+='<mark>';a=true;}if(!on[i]&&a){o+='</mark>';a=false;}o+=esc(c);});return o+(a?'</mark>':'');}
+  const ini=n=>n.split(' ').filter((_,i,a)=>i===0||i===2||(a.length<4&&i===1)).slice(0,2).map(w=>w[0]).join('');
+  function pinta(){
+    const q=st(inp.value),d=q.replace(/\D/g,''),porNum=d.length>=3&&d.length===q.replace(/[\s-]/g,'').length,ws=q.split(' ');
+    const r=P.filter(p=>!q||(porNum?p[1].includes(d)||p[2].includes(d):ws.every(w=>st(p[0]).includes(w))));
+    borra.hidden=!inp.value;
+    rot.textContent=!q?'Todos los pacientes':porNum?'Buscando por cédula o teléfono':'Buscando por nombre';
+    num.textContent=r.length+(r.length===1?' paciente':' pacientes');
+    lista.innerHTML=r.length?r.map((p,i)=>'<li style="animation-delay:'+i*40+'ms"><span class="av">'+ini(p[0])+'</span><span class="q"><b>'+(porNum||!q?esc(p[0]):marca(p[0],ws))+'</b><span>C.I. '+(porNum?marca(p[1],[d]):p[1])+' · '+(porNum?marca(p[2],[d]):p[2])+'</span></span></li>').join(''):'<li class="bus-vacio">Ningún paciente con «'+esc(inp.value.trim())+'».</li>';
+  }
+  let auto=null;const para=()=>{if(auto){clearTimeout(auto);auto=null;}};
+  inp.addEventListener('input',()=>{para();pinta();});
+  borra.addEventListener('click',()=>{para();inp.value='';pinta();inp.focus();});
+  ['monica','torres maria','JOSE nunez','0998'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{para();inp.value=t;pinta();});chips.appendChild(b);});
+  pinta();
+  // al verlo por primera vez, se escribe solo «monica» letra por letra (no si la persona prefiere menos movimiento)
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting||inp.value)return;io.disconnect();const t='monica';let i=0;
+      const paso=()=>{if(inp.value!==t.slice(0,i))return;i++;inp.value=t.slice(0,i);pinta();if(i<t.length)auto=setTimeout(paso,160);else auto=null;};
+      auto=setTimeout(paso,700);},{threshold:.6});
+    io.observe(box);
+  }
 })();
 </script>
 </body>
